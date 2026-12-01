@@ -4,35 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101426">
-<meta name="description" content="Casino Arcade — zręcznościowe gry z wirtualnymi punktami.">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="Casino Arcade — gry zręcznościowe z wirtualnymi punktami.">
 <title>Casino Arcade</title>
 <style>
 :root{--bg:#0b1020;--panel:#151d35;--panel2:#1d2947;--gold:#ffd166;--green:#42d392;--red:#ff667a;--text:#f4f6ff;--muted:#aab4d0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202c50,#0b1020 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:18px 16px 10px;text-align:center}h1{margin:0;font-size:clamp(27px,7vw,42px);letter-spacing:1px}h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-.balance{margin:12px auto 8px;max-width:560px;background:linear-gradient(110deg,#25365b,#182542);border:1px solid #435780;border-radius:18px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.balance small{color:var(--muted)}.amount{font-size:27px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
-main{max-width:760px;margin:auto;padding:10px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.game{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #344365;border-radius:17px;padding:16px;text-align:left;color:var(--text);min-height:83px;font-size:16px;font-weight:750;cursor:pointer}.game:active,button:active{transform:scale(.98)}.game b{display:block;font-size:25px;margin-bottom:3px}.game.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.card{margin-top:14px;background:linear-gradient(145deg,#192440,#111a30);border:1px solid #344365;border-radius:20px;padding:18px;min-height:290px}.card h2{margin:0 0 12px;font-size:22px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.row>*{flex:1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#202c50,#0b1020 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 16px 10px;text-align:center}
+h1{margin:0;font-size:clamp(27px,7vw,42px);letter-spacing:1px}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.balance{margin:12px auto 8px;max-width:560px;background:linear-gradient(110deg,#25365b,#182542);border:1px solid #435780;border-radius:18px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.balance small{color:var(--muted)}
+.amount{font-size:27px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:auto;padding:10px 14px 40px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.game{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #344365;border-radius:17px;padding:16px;text-align:left;color:var(--text);min-height:83px;font-size:16px;font-weight:750;cursor:pointer}
+.game:active,button:active{transform:scale(.98)}
+.game b{display:block;font-size:25px;margin-bottom:3px}
+.game.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card{margin-top:14px;background:linear-gradient(145deg,#192440,#111a30);border:1px solid #344365;border-radius:20px;padding:18px;min-height:290px}
+.card h2{margin:0 0 12px;font-size:22px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.row>*{flex:1}
 input,select{min-width:0;width:100%;padding:12px;border-radius:11px;border:1px solid #526387;background:#0d1529;color:white;font:inherit}
-button{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#171a24;font-weight:850;font-size:15px;cursor:pointer}button.secondary{background:#344568;color:white}button.green{background:var(--green)}button.red{background:var(--red)}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#171a24;font-weight:850;font-size:15px;cursor:pointer}
+button.secondary{background:#344568;color:white}
+button.green{background:var(--green)}
+button.red{background:var(--red)}
 .result{font-size:22px;font-weight:900;text-align:center;padding:18px 8px;min-height:76px;color:var(--gold)}
-.big{font-size:56px;text-align:center;padding:15px}.wheel{width:190px;height:190px;border-radius:50%;margin:12px auto;background:conic-gradient(#d83b4e 0 30deg,#17223d 30deg 60deg,#d83b4e 60deg 90deg,#17223d 90deg 120deg,#d83b4e 120deg 150deg,#17223d 150deg 180deg,#d83b4e 180deg 210deg,#17223d 210deg 240deg,#d83b4e 240deg 270deg,#17223d 270deg 300deg,#d83b4e 300deg 330deg,#17223d 330deg);border:7px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 22px #0008;transition:transform 2.2s cubic-bezier(.12,.75,.15,1)}.wheel span{background:#0b1020;border:4px solid var(--gold);border-radius:50%;padding:18px;font-weight:900}
-.slots{display:flex;justify-content:center;gap:9px;margin:20px 0}.reel{background:#f5f1df;color:#1b2233;border-radius:12px;width:75px;height:75px;display:grid;place-items:center;font-size:40px;box-shadow:inset 0 -5px #c7c1ad}
-.ach{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #344365}.locked{opacity:.4}
+.big{font-size:56px;text-align:center;padding:15px}
+.wheel{width:190px;height:190px;border-radius:50%;margin:12px auto;background:conic-gradient(#d83b4e 0 30deg,#17223d 30deg 60deg,#d83b4e 60deg 90deg,#17223d 90deg 120deg,#d83b4e 120deg 150deg,#17223d 150deg 180deg,#d83b4e 180deg 210deg,#17223d 210deg 240deg,#d83b4e 240deg 270deg,#17223d 270deg 300deg,#d83b4e 300deg 330deg,#17223d 330deg);border:7px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 22px #0008;transition:transform 2.2s cubic-bezier(.12,.75,.15,1)}
+.wheel span{background:#0b1020;border:4px solid var(--gold);border-radius:50%;padding:18px;font-weight:900}
+.slots{display:flex;justify-content:center;gap:9px;margin:20px 0}
+.reel{background:#f5f1df;color:#1b2233;border-radius:12px;width:75px;height:75px;display:grid;place-items:center;font-size:40px;box-shadow:inset 0 -5px #c7c1ad}
+.ach{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #344365}
+.locked{opacity:.4}
 footer{text-align:center;color:#8f9ab8;font-size:11px;padding:20px}
-@keyframes pop{50%{transform:scale(1.13)}}@keyframes sad{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}.win{animation:pop .45s ease 2;color:var(--green)!important}.lose{color:var(--red)!important;animation:sad .5s ease 2}
-#celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10;display:none}#celebrate.show{display:block}.confetti{position:absolute;top:-20px;width:9px;height:15px;animation:fall 2.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
-#sadOverlay{position:fixed;inset:0;background:#101426dd;display:none;place-items:center;z-index:9;pointer-events:none;text-align:center;font-size:28px;font-weight:900}#sadOverlay.show{display:grid;animation:fadeOut 1.5s forwards}@keyframes fadeOut{0%,65%{opacity:1}100%{opacity:0}}
+@keyframes pop{50%{transform:scale(1.13)}}
+@keyframes sad{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.win{animation:pop .45s ease 2;color:var(--green)!important}
+.lose{color:var(--red)!important;animation:sad .5s ease 2}
+#celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10;display:none}
+#celebrate.show{display:block}
+.confetti{position:absolute;top:-20px;width:9px;height:15px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+#sadOverlay{position:fixed;inset:0;background:#101426dd;display:none;place-items:center;z-index:9;pointer-events:none;text-align:center;font-size:28px;font-weight:900}
+#sadOverlay.show{display:grid;animation:fadeOut 1.5s forwards}
+@keyframes fadeOut{0%,65%{opacity:1}100%{opacity:0}}
 .arena{position:relative;height:330px;overflow:hidden;border:1px solid #53658b;border-radius:16px;background:linear-gradient(#66b7ee,#c6edff 68%,#5f9b58 68%,#397342);touch-action:manipulation}
-.target{position:absolute;border:0;background:transparent;padding:4px;font-size:36px;filter:drop-shadow(0 3px 2px #234);cursor:crosshair;animation:floaty 1.5s ease-in-out infinite alternate}.target:active{transform:scale(.8)}@keyframes floaty{to{transform:translateY(-9px) rotate(8deg)}}
-.crosshair{position:absolute;width:42px;height:42px;border:2px solid #ff334f;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff8}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#ff334f}.crosshair:before{width:2px;height:54px;left:18px;top:-8px}.crosshair:after{height:2px;width:54px;top:18px;left:-8px}
+.target{position:absolute;border:0;background:transparent;padding:4px;font-size:36px;filter:drop-shadow(0 3px 2px #234);cursor:crosshair;animation:floaty 1.5s ease-in-out infinite alternate}
+.target:active{transform:scale(.8)}
+@keyframes floaty{to{transform:translateY(-9px) rotate(8deg)}}
+.crosshair{position:absolute;width:42px;height:42px;border:2px solid #ff334f;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff8}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#ff334f}
+.crosshair:before{width:2px;height:54px;left:18px;top:-8px}
+.crosshair:after{height:2px;width:54px;top:18px;left:-8px}
+@media(min-width:600px){.tabs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>🎮 CASINO <span>ARCADE</span></h1><div class="sub">Gry zręcznościowe • tylko wirtualne punkty</div></header>
+<header>
+<h1>🎮 CASINO <span>ARCADE</span></h1>
+<div class="sub">Gry zręcznościowe • tylko wirtualne punkty</div>
+</header>
+
 <main>
-<div class="balance"><div><small>TWOJE PUNKTY</small><div class="amount" id="balance">100</div></div><div style="text-align:right"><small>POZIOM</small><div id="level" style="font-size:21px;font-weight:900">1</div></div></div>
+<div class="balance">
+<div><small>TWOJE PUNKTY</small><div class="amount" id="balance">100</div></div>
+<div style="text-align:right"><small>POZIOM</small><div id="level" style="font-size:21px;font-weight:900">1</div></div>
+</div>
+
 <div class="tabs" id="games">
 <button class="game active" data-game="roulette"><b>🎡</b>Ruletka / koło</button>
 <button class="game" data-game="slots"><b>🎰</b>Sloty</button>
@@ -46,51 +89,349 @@ footer{text-align:center;color:#8f9ab8;font-size:11px;padding:20px}
 <button class="game" data-game="achievements"><b>🏆</b>Osiągnięcia</button>
 <button class="game" data-game="admin"><b>🛠️</b>Panel admina</button>
 </div>
+
 <section class="card" id="panel"></section>
 <footer>Casino Arcade • Punkty są wyłącznie wirtualne i nie mają wartości pieniężnej. Postęp zapisuje się na tym urządzeniu.</footer>
 </main>
-<div id="celebrate"></div><div id="sadOverlay">😢<br>Nie tym razem…</div>
+
+<div id="celebrate"></div>
+<div id="sadOverlay">😢<br>Nie tym razem…</div>
+
 <script>
 const KEY='casinoArcadeSaveV1';
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{balance:100,played:0,wins:0,best:100,ach:[],history:[],planeBest:0,planeBoard:[]};
-data.planeBest=Number(data.planeBest)||0;data.planeBoard=Array.isArray(data.planeBoard)?data.planeBoard:[];
-let current='roulette',wheelTurn=0,planeScore=0,planeTime=30,planeTimer=null,planeSpawn=null,audioCtx=null,activeStake=0,betBusy=false;
-const $=id=>document.getElementById(id);
-function save(){data.best=Math.max(data.best,data.balance);localStorage.setItem(KEY,JSON.stringify(data));$('balance').textContent=data.balance.toLocaleString('pl-PL');$('level').textContent=1+Math.floor(data.wins/5);checkAch();}
-function checkAch(){let list=[['first','Pierwsza gra','Zagraj po raz pierwszy',data.played>=1],['winner','Pierwsza wygrana','Zdobądź punkty w grze',data.wins>=1],['ten','Seria gier','Zagraj 10 razy',data.played>=10],['rich','Tysiąc punktów','Zdobądź 1000 punktów',data.balance>=1000],['champ','Mistrz','Zdobądź 25 nagród',data.wins>=25]];list.forEach(a=>{if(a[3]&&!data.ach.includes(a[0]))data.ach.push(a[0]);});localStorage.setItem(KEY,JSON.stringify(data));}
-function sound(type){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let notes=type==='win'?[660,880,1100]:type==='lose'?[330,260,190]:[740];notes.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type==='lose'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.12+.18);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.12);o.stop(audioCtx.currentTime+i*.12+.2);});}catch(e){}}
-function fireworks(){let box=$('celebrate');box.innerHTML='';box.classList.add('show');for(let i=0;i<65;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#ffd166','#42d392','#ff667a','#73d2ff','#fff'][i%5];c.style.animationDelay=Math.random()*.6+'s';c.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(c);}setTimeout(()=>box.classList.remove('show'),2800);}
-function betControl(){return `<div class="row"><label>Stawka w punktach<input id="betAmount" type="number" min="1" step="1" value="10"></label></div><div class="muted">Wygrana: dodaje stawkę do salda. Przegrana: odejmuje stawkę. Tylko wirtualne punkty.</div>`;}
-function beginBet(){if(betBusy){say('Poczekaj na wynik poprzedniej rundy.');return false;}let n=Number($('betAmount')?.value);if(!Number.isSafeInteger(n)||n<1){say('Wpisz prawidłową stawkę, minimum 1 punkt.');return false;}if(n>data.balance){say('Masz za mało punktów na taką stawkę.');return false;}activeStake=n;return true;}
-function outcome(win,msg){data.played++;let delta=win?activeStake:-activeStake;data.balance=Math.max(0,data.balance+delta);if(win){data.wins++;say(msg+'  +'+activeStake+' pkt','win');fireworks();sound('win');}else{say(msg+'  −'+activeStake+' pkt','lose');$('sadOverlay').classList.remove('show');void $('sadOverlay').offsetWidth;$('sadOverlay').classList.add('show');sound('lose');}data.history.unshift({label:msg,delta});data.history=data.history.slice(0,20);save();activeStake=0;betBusy=false;}
-function say(t,kind=''){let r=$('result');if(r){r.textContent=t;r.className='result '+kind;}}
-function render(){
-if(planeTimer){clearInterval(planeTimer);planeTimer=null;}if(planeSpawn){clearInterval(planeSpawn);planeSpawn=null;}
-document.querySelectorAll('.game').forEach(b=>b.classList.toggle('active',b.dataset.game===current));let p=$('panel');
-if(current==='roulette')p.innerHTML=`<h2>🎡 Ruletka / koło</h2><div class="muted">Zakreć kołem i zdobądź punkty za trafiony kolor.</div><div class="wheel" id="wheel"><span>🎯</span></div><div class="row"><button onclick="roulette('red')">🔴 Czerwone</button><button class="secondary" onclick="roulette('black')">⚫ Czarne</button><button class="green" onclick="roulette('green')">🟢 Zielone</button></div><div id="result" class="result">Powodzenia!</div>`;
-if(current==='slots')p.innerHTML=`<h2>🎰 Sloty</h2><div class="muted">Trzy takie same symbole dają 100 punktów, dwa takie same — 25 punktów.</div><div class="slots"><div class="reel" id="s1">🍒</div><div class="reel" id="s2">⭐</div><div class="reel" id="s3">🍋</div></div><button onclick="slots()">Zakręć</button><div id="result" class="result">Gotowy?</div>`;
-if(current==='penalty')p.innerHTML=`<h2>⚽ Rzuty karne</h2><div class="muted">Wybierz róg bramki. Za gola dostajesz 20 punktów.</div><div class="row"><button onclick="penalty(0)">↖ Lewy</button><button class="secondary" onclick="penalty(1)">↑ Środek</button><button onclick="penalty(2)">↗ Prawy</button></div><div class="big" id="ball">🥅</div><div id="result" class="result">Wybierz kierunek strzału!</div>`;
-if(current==='coin')p.innerHTML=`<h2>🪙 Orzeł czy reszka</h2><div class="muted">Zgadnij stronę monety. Za poprawną odpowiedź 15 punktów.</div><div class="row"><button onclick="coin('orzeł')">🦅 Orzeł</button><button class="secondary" onclick="coin('reszka')">🌙 Reszka</button></div><div class="big" id="coin">🪙</div><div id="result" class="result">Wybierz stronę monety.</div>`;
-if(current==='dice')p.innerHTML=`<h2>🎲 Kostki</h2><div class="muted">Zgadnij, czy suma dwóch kostek będzie większa czy mniejsza niż 7. Za trafienie 20 punktów.</div><div class="row"><button onclick="dice('high')">Więcej niż 7</button><button class="secondary" onclick="dice('low')">Mniej niż 7</button></div><div class="big" id="dice">🎲 🎲</div><div id="result" class="result">Rzuć kostkami!</div>`;
-if(current==='guess')p.innerHTML=`<h2>🔢 Zgadnij liczbę</h2><div class="muted">Wylosuję liczbę od 1 do 5. Trafienie daje 40 punktów.</div><div class="row"><label>Twoja liczba<input id="guessNum" type="number" min="1" max="5" value="3"></label></div><button onclick="guess()">Sprawdź</button><div id="result" class="result">Jaka liczba wypadnie?</div>`;
-if(current==='double')p.innerHTML=`<h2>⚡ Double</h2><div class="muted">Wybierz kolor. Za trafienie zdobędziesz 20 punktów.</div><div class="big" id="double">⚡</div><div class="row"><button onclick="doubleGame('red')">🔴 Czerwony</button><button class="secondary" onclick="doubleGame('black')">⚫ Czarny</button></div><div id="result" class="result">Wybierz kolor.</div>`;
-if(current==='planes')p.innerHTML=`<h2>✈️ Powietrzne cele</h2><div class="muted">Dotykaj latających samolotów i balonów. Każde trafienie daje 50 punktów. Masz 30 sekund. Punkty z tej gry są osobne i nie zmieniają salda głównego.</div><div class="row"><label>Twoja nazwa<input id="playerName" maxlength="16" placeholder="Wpisz nick"></label></div><div class="row"><b>Punkty rundy: <span id="planeScore">0</span></b><b>Pozostało: <span id="planeTime">30</span>s</b><button onclick="startPlanes()">Start</button></div><div class="arena" id="arena"><div class="crosshair" id="crosshair" style="left:50%;top:50%"></div></div><div id="result" class="result">Naciśnij Start!</div><h3>🏆 Najlepsze wyniki</h3><div id="planeLeaderboard"></div><p class="muted">Twój rekord: <b id="planeBest">0</b> pkt. Tabela zapisuje się na tym urządzeniu.</p>`;
-if(current==='leaderboard')p.innerHTML=`<h2>🏅 Tabela najlepszych wyników</h2><div class="muted">Rekordy z gry Powietrzne cele — niezależne od głównego salda.</div><div id="fullLeaderboard"></div><p class="muted">Wyniki są przechowywane lokalnie na tym urządzeniu.</p>`;
-if(current==='achievements')p.innerHTML=`<h2>🏆 Osiągnięcia</h2><div class="muted">Twoje odznaki zapisują się na tym urządzeniu.</div><div id="achList"></div><h3>Statystyki</h3><p>Rozegrane gry: <b>${data.played}</b> • Nagrody: <b>${data.wins}</b> • Najwyższe saldo: <b>${data.best}</b></p>`;
-if(current==='admin')p.innerHTML=`<h2>🛠️ Panel administratora</h2><div class="muted">Dodaj wirtualne punkty do testowania.</div><div class="row"><input id="adminCode" type="password" placeholder="Kod administratora"></div><div class="row"><input id="adminAmount" type="number" min="1" placeholder="Liczba punktów"></div><button onclick="adminAdd()">Dodaj punkty</button><div id="result" class="result">Panel zablokowany</div><p class="muted">Kod w aplikacji działającej w przeglądarce nie jest bezpiecznym hasłem.</p>`;
-if(['roulette','slots','penalty','coin','dice','guess','double'].includes(current))p.insertAdjacentHTML('beforeend',betControl());
-if(current==='planes'){if($('planeBest'))$('planeBest').textContent=data.planeBest.toLocaleString('pl-PL');drawPlaneBoard('planeLeaderboard');}
-if(current==='leaderboard')drawPlaneBoard('fullLeaderboard');
-if(current==='achievements'){let names=[['first','🎮 Pierwszy start'],['winner','🥇 Pierwsza nagroda'],['ten','🔥 10 rozegranych gier'],['rich','🪙 1000 punktów'],['champ','🏆 25 nagród']];$('achList').innerHTML=names.map(a=>`<div class="ach ${data.ach.includes(a[0])?'':'locked'}"><span>${a[1]}</span><b>${data.ach.includes(a[0])?'Odblokowane':'Zablokowane'}</b></div>`).join('');}
+
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved&&typeof saved==='object')return saved;
+ }catch(e){}
+ return {balance:100,played:0,wins:0,best:100,ach:[],history:[],planeBest:0,planeBoard:[]};
 }
-function roulette(c){if(!beginBet())return;betBusy=true;let out=['red','black','green'][Math.floor(Math.random()*3)];wheelTurn+=720+Math.random()*360;$('wheel').style.transform=`rotate(${wheelTurn}deg)`;setTimeout(()=>out===c?outcome(true,'Wypadło '+c+'!'):outcome(false,'Wypadło '+out+' — tym razem nie.'),1900);}
-function slots(){if(!beginBet())return;let s=['🍒','⭐','🍋','💎','🔔'],a=[0,1,2].map(()=>s[Math.floor(Math.random()*s.length)]);['s1','s2','s3'].forEach((id,i)=>$(id).textContent=a[i]);let n=a.every(x=>x===a[0])?100:(new Set(a).size===2?25:0);n?outcome(true,'Wygrana slotów!'):outcome(false,'Brak trafienia.');}
-function penalty(x){if(!beginBet())return;let g=Math.floor(Math.random()*3);$('ball').textContent='⚽';x!==g?outcome(true,'GOOOL!'):outcome(false,'Bramkarz obronił!');}
-function coin(x){if(!beginBet())return;let r=Math.random()<.5?'orzeł':'reszka';$('coin').textContent=r==='orzeł'?'🦅':'🌙';x===r?outcome(true,'Wypadł '+r+'!'):outcome(false,'Wypadła '+r+'.');}
-function dice(x){if(!beginBet())return;let a=1+Math.floor(Math.random()*6),c=1+Math.floor(Math.random()*6),s=a+c;$('dice').textContent=`${a} + ${c} = ${s}`;s===7?outcome(false,'Remis — spróbuj ponownie.'):((x==='high'&&s>7)||(x==='low'&&s<7))?outcome(true,'Dobry rzut!'):outcome(false,'Nie tym razem.');}
-function guess(){let n=Number($('guessNum').value);if(!Number.isInteger(n)||n<1||n>5){say('Wybierz liczbę 1–5.');return;}if(!beginBet())return;let r=1+Math.floor(Math.random()*5);n===r?outcome(true,'Trafiono '+r+'!'):outcome(false,'Wylosowano '+r+'.');}
-function doubleGame(x){if(!beginBet())return;let r=Math.random()<.5?'red':'black';$('double').textContent=r==='red'?'🔴':'⚫';x===r?outcome(true,'Trafiony kolor!'):outcome(false,'Wypadł inny kolor.');}
-function drawPlaneBoard(targetId){let box=$(targetId);if(!box)return;let rows=[...data.planeBoard].sort((a,b)=>b.score-a.score).slice(0,10);if(!rows.length){box.innerHTML='<p class="muted">Brak wyników. Zagraj pierwszą rundę!</p>';return;}box.innerHTML='<div style="display:grid;grid-template-columns:42px 1fr auto;gap:8px;font-weight:800;padding:8px 4px;border-bottom:1px solid #526387"><span>#</span><span>Gracz</span><span>Wynik</span></div>'+rows.map((r,i)=>'<div style="display:grid;grid-template-columns:42px 1fr auto;gap:8px;padding:9px 4px;border-bottom:1px solid #344365"><span>'+(i+1)+'</span><span>'+escapeBoardText(r.name)+'</span><b>'+Number(r.score).toLocaleString('pl-PL')+' pkt</b></div>').join('');}
-function escapeBoardText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function savePlaneResult(){let field=$('playerName');let name=(field?.value||'').trim().slice(0,16)||'Gracz';data.planeBest=Math.max(data.planeBest,planeScore);data.planeBoard.push({name,score:planeScore,at:Date.now()});data.planeBoard.sort((a,b)=>b.score-a.score);data.planeBoard=data.planeBoard.slice(0,10);localStorage.setItem(KEY,JSON.stringify(data));}
-function startPlanes(){if(planeTimer)clearInterval(planeTimer);if(planeSpawn)clearInterval(planeSpawn);let arena=$('arena');arena.querySelectorAll('.target').forEach(x=>x.remove());planeScore=0;planeTime=30;$('planeScore').textContent=planeScore;$('planeTime').textContent=planeTime;say('Start! Łap cele!');function spawn(){let t=document.createElement('button');t.className='target';t.textContent=Math.random()<.65?'✈️':'🎈';t.style.left=(3+Math.random()*82)+'%';t.style.top=(5+Math.random()*72)+'%';t.setAttribute('aria-label','Traf cel');t.onclick=()=>{planeScore+=50;$('planeScore').textContent=planeScore;t.remove();sound('hit');};arena.appendChild(t);setTimeout(()=>t.remove(),2400);}spawn();planeSpawn=setInterval(spawn,750);planeTimer=setInterval(()=>{planeTime--;$('planeTime').textContent=planeTime;if(planeTime<=0){clearInterval(planeTimer);clearInterval(planeSpawn);planeTimer=null;planeSpawn=null;arena.querySelectorAll('.target').forEach(x=>x.remove());data.played++;if(planeScore>0){savePlaneResult();fireworks();sound('win');say('Koniec rundy! Twój wynik: '+planeScore+' pkt. Zapisano w tabeli rekordów.','win');}else{say('Koniec rundy. Spróbuj jeszcze raz!','lose');sound('lose');}if($('planeBest'))$('planeBest').tex
+
+let data=loadData();
+data.balance=Number(data.balance)||0;
+data.played=Number(data.played)||0;
+data.wins=Number(data.wins)||0;
+data.best=Number(data.best)||100;
+data.ach=Array.isArray(data.ach)?data.ach:[];
+data.history=Array.isArray(data.history)?data.history:[];
+data.planeBest=Number(data.planeBest)||0;
+data.planeBoard=Array.isArray(data.planeBoard)?data.planeBoard:[];
+
+let current='roulette';
+let wheelTurn=0;
+let planeScore=0;
+let planeTime=30;
+let planeTimer=null;
+let planeSpawn=null;
+let audioCtx=null;
+let activeStake=0;
+let betBusy=false;
+
+const $=id=>document.getElementById(id);
+
+function save(){
+ data.best=Math.max(data.best,data.balance);
+ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+ $('balance').textContent=data.balance.toLocaleString('pl-PL');
+ $('level').textContent=1+Math.floor(data.wins/5);
+ checkAch();
+}
+
+function checkAch(){
+ let list=[
+  ['first','Pierwsza gra','Zagraj po raz pierwszy',data.played>=1],
+  ['winner','Pierwsza wygrana','Zdobądź punkty w grze',data.wins>=1],
+  ['ten','Seria gier','Zagraj 10 razy',data.played>=10],
+  ['rich','Tysiąc punktów','Zdobądź 1000 punktów',data.balance>=1000],
+  ['champ','Mistrz','Zdobądź 25 nagród',data.wins>=25]
+ ];
+ list.forEach(a=>{if(a[3]&&!data.ach.includes(a[0]))data.ach.push(a[0]);});
+ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+}
+
+function sound(type){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  let notes=type==='win'?[660,880,1100]:type==='lose'?[330,260,190]:[740];
+  notes.forEach((f,i)=>{
+   let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type=type==='lose'?'triangle':'sine';
+   o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.12);
+   g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+i*.12+.02);
+   g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.12+.18);
+   o.connect(g);g.connect(audioCtx.destination);
+   o.start(audioCtx.currentTime+i*.12);
+   o.stop(audioCtx.currentTime+i*.12+.2);
+  });
+ }catch(e){}
+}
+
+function fireworks(){
+ let box=$('celebrate');
+ box.innerHTML='';
+ box.classList.add('show');
+ for(let i=0;i<65;i++){
+  let c=document.createElement('i');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'%';
+  c.style.background=['#ffd166','#42d392','#ff667a','#73d2ff','#fff'][i%5];
+  c.style.animationDelay=Math.random()*.6+'s';
+  c.style.transform='rotate('+Math.random()*360+'deg)';
+  box.appendChild(c);
+ }
+ setTimeout(()=>box.classList.remove('show'),2800);
+}
+
+function betControl(){
+ return `<div class="row"><label>Stawka w punktach<input id="betAmount" type="number" min="1" step="1" value="10"></label></div>
+ <div class="muted">Wygrana: dodaje stawkę do salda. Przegrana: odejmuje stawkę. Tylko wirtualne punkty.</div>`;
+}
+
+function beginBet(){
+ if(betBusy){say('Poczekaj na wynik poprzedniej rundy.');return false;}
+ let n=Number($('betAmount')?.value);
+ if(!Number.isSafeInteger(n)||n<1){say('Wpisz prawidłową stawkę, minimum 1 punkt.');return false;}
+ if(n>data.balance){say('Masz za mało punktów na taką stawkę.');return false;}
+ activeStake=n;
+ return true;
+}
+
+function outcome(win,msg){
+ data.played++;
+ let delta=win?activeStake:-activeStake;
+ data.balance=Math.max(0,data.balance+delta);
+ if(win){
+  data.wins++;
+  say(msg+'  +'+activeStake+' pkt','win');
+  fireworks();sound('win');
+ }else{
+  say(msg+'  −'+activeStake+' pkt','lose');
+  $('sadOverlay').classList.remove('show');
+  void $('sadOverlay').offsetWidth;
+  $('sadOverlay').classList.add('show');
+  sound('lose');
+ }
+ data.history.unshift({label:msg,delta});
+ data.history=data.history.slice(0,20);
+ save();
+ activeStake=0;
+ betBusy=false;
+}
+
+function say(t,kind=''){
+ let r=$('result');
+ if(r){r.textContent=t;r.className='result '+kind;}
+}
+
+function render(){
+ if(planeTimer){clearInterval(planeTimer);planeTimer=null;}
+ if(planeSpawn){clearInterval(planeSpawn);planeSpawn=null;}
+
+ document.querySelectorAll('.game').forEach(b=>b.classList.toggle('active',b.dataset.game===current));
+ let p=$('panel');
+
+ if(current==='roulette')p.innerHTML=`
+ <h2>🎡 Ruletka / koło</h2>
+ <div class="muted">Zakreć kołem i zgadnij kolor.</div>
+ <div class="wheel" id="wheel"><span>🎯</span></div>
+ <div class="row">
+ <button onclick="roulette('red')">🔴 Czerwone</button>
+ <button class="secondary" onclick="roulette('black')">⚫ Czarne</button>
+ <button class="green" onclick="roulette('green')">🟢 Zielone</button>
+ </div><div id="result" class="result">Powodzenia!</div>`;
+
+ if(current==='slots')p.innerHTML=`
+ <h2>🎰 Sloty</h2>
+ <div class="muted">Trzy takie same symbole oznaczają wygraną.</div>
+ <div class="slots"><div class="reel" id="s1">🍒</div><div class="reel" id="s2">⭐</div><div class="reel" id="s3">🍋</div></div>
+ <button onclick="slots()">Zakręć</button><div id="result" class="result">Gotowy?</div>`;
+
+ if(current==='penalty')p.innerHTML=`
+ <h2>⚽ Rzuty karne</h2><div class="muted">Wybierz róg bramki.</div>
+ <div class="row"><button onclick="penalty(0)">↖ Lewy</button><button class="secondary" onclick="penalty(1)">↑ Środek</button><button onclick="penalty(2)">↗ Prawy</button></div>
+ <div class="big" id="ball">🥅</div><div id="result" class="result">Wybierz kierunek strzału!</div>`;
+
+ if(current==='coin')p.innerHTML=`
+ <h2>🪙 Orzeł czy reszka</h2><div class="muted">Zgadnij stronę monety.</div>
+ <div class="row"><button onclick="coin('orzeł')">🦅 Orzeł</button><button class="secondary" onclick="coin('reszka')">🌙 Reszka</button></div>
+ <div class="big" id="coin">🪙</div><div id="result" class="result">Wybierz stronę monety.</div>`;
+
+ if(current==='dice')p.innerHTML=`
+ <h2>🎲 Kostki</h2><div class="muted">Zgadnij, czy suma dwóch kostek będzie większa czy mniejsza niż 7.</div>
+ <div class="row"><button onclick="dice('high')">Więcej niż 7</button><button class="secondary" onclick="dice('low')">Mniej niż 7</button></div>
+ <div class="big" id="dice">🎲 🎲</div><div id="result" class="result">Rzuć kostkami!</div>`;
+
+ if(current==='guess')p.innerHTML=`
+ <h2>🔢 Zgadnij liczbę</h2><div class="muted">Wylosuję liczbę od 1 do 5.</div>
+ <div class="row"><label>Twoja liczba<input id="guessNum" type="number" min="1" max="5" value="3"></label></div>
+ <button onclick="guess()">Sprawdź</button><div id="result" class="result">Jaka liczba wypadnie?</div>`;
+
+ if(current==='double')p.innerHTML=`
+ <h2>⚡ Double</h2><div class="muted">Wybierz kolor.</div>
+ <div class="big" id="double">⚡</div>
+ <div class="row"><button onclick="doubleGame('red')">🔴 Czerwony</button><button class="secondary" onclick="doubleGame('black')">⚫ Czarny</button></div>
+ <div id="result" class="result">Wybierz kolor.</div>`;
+
+ if(current==='planes')p.innerHTML=`
+ <h2>✈️ Powietrzne cele</h2>
+ <div class="muted">Dotykaj latających samolotów i balonów. Każde trafienie daje 50 punktów. Masz 30 sekund. Wynik tej gry jest osobny i nie zmienia głównego salda.</div>
+ <div class="row"><label>Twoja nazwa<input id="playerName" maxlength="16" placeholder="Wpisz nick"></label></div>
+ <div class="row"><b>Punkty rundy: <span id="planeScore">0</span></b><b>Pozostało: <span id="planeTime">30</span>s</b><button onclick="startPlanes()">Start</button></div>
+ <div class="arena" id="arena"><div class="crosshair" id="crosshair" style="left:50%;top:50%"></div></div>
+ <div id="result" class="result">Naciśnij Start!</div>
+ <h3>🏆 Najlepsze wyniki</h3><div id="planeLeaderboard"></div>
+ <p class="muted">Twój rekord: <b id="planeBest">0</b> pkt. Tabela zapisuje się na tym urządzeniu.</p>`;
+
+ if(current==='leaderboard')p.innerHTML=`
+ <h2>🏅 Tabela najlepszych wyników</h2>
+ <div class="muted">Rekordy z gry Powietrzne cele — niezależne od głównego salda.</div>
+ <div id="fullLeaderboard"></div><p class="muted">Wyniki są przechowywane na tym urządzeniu.</p>`;
+
+ if(current==='achievements')p.innerHTML=`
+ <h2>🏆 Osiągnięcia</h2><div class="muted">Twoje odznaki zapisują się na tym urządzeniu.</div>
+ <div id="achList"></div><h3>Statystyki</h3>
+ <p>Rozegrane gry: <b>${data.played}</b> • Nagrody: <b>${data.wins}</b> • Najwyższe saldo: <b>${data.best}</b></p>`;
+
+ if(current==='admin')p.innerHTML=`
+ <h2>🛠️ Panel administratora</h2><div class="muted">Dodaj wirtualne punkty do testowania.</div>
+ <div class="row"><input id="adminCode" type="password" placeholder="Kod administratora"></div>
+ <div class="row"><input id="adminAmount" type="number" min="1" placeholder="Liczba punktów"></div>
+ <button onclick="adminAdd()">Dodaj punkty</button>
+ <div id="result" class="result">Panel zablokowany</div>
+ <p class="muted">Uwaga: kod w aplikacji przeglądarkowej nie jest bezpiecznym hasłem.</p>`;
+
+ if(['roulette','slots','penalty','coin','dice','guess','double'].includes(current)){
+  p.insertAdjacentHTML('beforeend',betControl());
+ }
+
+ if(current==='planes'){
+  $('planeBest').textContent=data.planeBest.toLocaleString('pl-PL');
+  drawPlaneBoard('planeLeaderboard');
+ }
+ if(current==='leaderboard')drawPlaneBoard('fullLeaderboard');
+
+ if(current==='achievements'){
+  let names=[
+   ['first','🎮 Pierwszy start'],
+   ['winner','🥇 Pierwsza nagroda'],
+   ['ten','🔥 10 rozegranych gier'],
+   ['rich','🪙 1000 punktów'],
+   ['champ','🏆 25 nagród']
+  ];
+  $('achList').innerHTML=names.map(a=>
+   `<div class="ach ${data.ach.includes(a[0])?'':'locked'}"><span>${a[1]}</span><b>${data.ach.includes(a[0])?'Odblokowane':'Zablokowane'}</b></div>`
+  ).join('');
+ }
+}
+
+function roulette(c){
+ if(!beginBet())return;
+ betBusy=true;
+ let out=['red','black','green'][Math.floor(Math.random()*3)];
+ wheelTurn+=720+Math.random()*360;
+ $('wheel').style.transform=`rotate(${wheelTurn}deg)`;
+ setTimeout(()=>{
+  if(out===c)outcome(true,'Wypadło '+c+'!');
+  else outcome(false,'Wypadło '+out+' — tym razem nie.');
+ },2200);
+}
+
+function slots(){
+ if(!beginBet())return;
+ let s=['🍒','⭐','🍋','💎','🔔'];
+ let a=[0,1,2].map(()=>s[Math.floor(Math.random()*s.length)]);
+ ['s1','s2','s3'].forEach((id,i)=>$(id).textContent=a[i]);
+ let win=a.every(x=>x===a[0]);
+ if(win)outcome(true,'Trzy takie same symbole!');
+ else outcome(false,'Brak trafienia.');
+}
+
+function penalty(x){
+ if(!beginBet())return;
+ let g=Math.floor(Math.random()*3);
+ $('ball').textContent='⚽';
+ if(x!==g)outcome(true,'GOOOL!');
+ else outcome(false,'Bramkarz obronił!');
+}
+
+function coin(x){
+ if(!beginBet())return;
+ let r=Math.random()<.5?'orzeł':'reszka';
+ $('coin').textContent=r==='orzeł'?'🦅':'🌙';
+ if(x===r)outcome(true,'Wypadł '+r+'!');
+ else outcome(false,'Wypadła '+r+'.');
+}
+
+function dice(x){
+ if(!beginBet())return;
+ let a=1+Math.floor(Math.random()*6);
+ let c=1+Math.floor(Math.random()*6);
+ let s=a+c;
+ $('dice').textContent=`${a} + ${c} = ${s}`;
+ if(s===7)outcome(false,'Remis — spróbuj ponownie.');
+ else if((x==='high'&&s>7)||(x==='low'&&s<7))outcome(true,'Dobry rzut!');
+ else outcome(false,'Nie tym razem.');
+}
+
+function guess(){
+ let n=Number($('guessNum').value);
+ if(!Number.isInteger(n)||n<1||n>5){say('Wybierz liczbę 1–5.');return;}
+ if(!beginBet())return;
+ let r=1+Math.floor(Math.random()*5);
+ if(n===r)outcome(true,'Trafiono '+r+'!');
+ else outcome(false,'Wylosowano '+r+'.');
+}
+
+function doubleGame(x){
+ if(!beginBet())return;
+ let r=Math.random()<.5?'red':'black';
+ $('double').textContent=r==='red'?'🔴':'⚫';
+ if(x===r)outcome(true,'Trafiony kolor!');
+ else outcome(false,'Wypadł inny kolor.');
+}
+
+function drawPlaneBoard(targetId){
+ let box=$(targetId);
+ if(!box)return;
+ let rows=[...data.planeBoard].sort((a,b)=>b.score-a.score).slice(0,10);
+ if(!rows.length){
+  box.innerHTML='<p class="muted">Brak wyników. Zagraj pierwszą rundę!</p>';
+  return;
+ }
+ box.innerHTML=
+ '<div style="display:grid;grid-template-columns:42px 1fr auto;gap:8px;font-weight:800;padding:8px 4px;border-bottom:1px solid #526387"><span>#</span><span>Gracz</span><span>Wynik</span></div>'+
+ rows.map((r,i)=>
+  '<div style="display:grid;grid-template-columns:42px 1fr auto;gap:8px;padding:9px 4px;border-bottom:1px solid #344365"><span>'+(i+1)+'</span><span>'+escapeBoardText(r.name)+'</span><b>'+Number(r.score).toLocaleString('pl-PL')+' pkt</b></div>'
+ ).join('');
+}
+
+function escapeBoardText(v){
+ return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function savePlaneResult(){
+ let field=$('playerName');
+ let name=(field?.value||'').trim().slice(0,16)||'Gracz';
+ data.planeBest=Math.max(data.planeBest,planeScore);
+ data.planeBoard.push({name,score:planeScore,at:Date.now()});
+ data.planeBoard.sort((a,b)=>b.score-a.score);
+ data.planeBoard=data.planeBoard.slice(0,10);
+ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+}
+
+function startPlanes(){
+ if(planeTimer)clearInterval(planeTimer);
+ if(planeSpawn)clearInterval(planeSpawn);
+
+ let arena=$('arena');
+ arena.querySelectorAll('.target').forEach(x=>x.remove());
+
+ planeScore=0;
+ planeTime=30;
+ $('planeScore').textContent=planeScore;
+ $('planeTime').textContent=planeTime;
+ say('Start! Łap cele!');
+
+ funct
